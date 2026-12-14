@@ -1,7 +1,8 @@
 return {
   {
-    "akinsho/toggleterm.nvim",
-    version = "*",
+    'akinsho/toggleterm.nvim', 
+    version = "*", 
+    config = true,
     keys = {
       { "<leader>tt", "<cmd>ToggleTerm<cr>", desc = "Toggle terminal" },
       { "<leader>tf", "<cmd>ToggleTerm direction=float<cr>", desc = "Floating terminal" },
@@ -21,13 +22,8 @@ return {
         direction = "float",
         close_on_exit = true,
         shell = vim.o.shell,
-        float_opts = {
-          border = "rounded",
-          winblend = 0,
-        },
       })
 
-      -- better terminal navigation
       function _G.set_terminal_keymaps()
         local opts = { buffer = 0 }
         vim.keymap.set("t", "<esc>", [[<C-\><C-n>]], opts)
@@ -41,4 +37,3 @@ return {
     end,
   },
 }
-
